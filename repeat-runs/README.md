@@ -54,7 +54,7 @@ Ratios use the same baselines as the [top-level README](../README.md): `1-file-s
 
 **Bun `1.4.5` and `1.5.0` concurrent-JIT inlining race.** On `darwin-arm64`, 2 of their 50 processes were slow (`4.42 ns` on `1.4.5` `2-imported-esm`, `4.30 ns` on `1.5.0` `1-file-scoped`); the other 48 took `1.84 ns`. On `linux-x64`, 0 of 50 hit the slow state (`5.11–6.29 ns` across all 50). The cause is a concurrent JIT race where `runRound` compiles to FTL with a `DirectCall` instead of inlining `mulwide`.
 
-**Bun disassembly status.** `BUN_JSC_dumpFTLDisassembly=true` triggers that `DirectCall` race nearly every time under default concurrent JIT. The `linux-x64` `bun-1.4.5`/`1.5.0` dumps in `disasm/linux-x64/` were regenerated with `BUN_JSC_useConcurrentJIT=false` (`DirectCall=0`, inlined, `5.19–5.44 ns`); the `darwin-arm64` dumps (`3.95–4.42 ns`) predate that flag.
+**Bun disassembly status.** `BUN_JSC_dumpFTLDisassembly=true` triggers that `DirectCall` race nearly every time under default concurrent JIT. Both `disasm/linux-x64/` (`5.19–5.44 ns`) and `disasm/darwin-arm64/` (`1.84–1.88 ns` median) `bun-1.4.5`/`1.5.0` dumps were regenerated with `BUN_JSC_useConcurrentJIT=false` (`DirectCall=0`, inlined).
 
 ## Files
 

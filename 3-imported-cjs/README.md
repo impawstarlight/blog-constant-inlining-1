@@ -51,8 +51,8 @@ Or regenerate everything from the repo root with `../run.sh`.
 
 ### `darwin-arm64`
 - [bun-1.3.14-ftl.txt](./disasm/darwin-arm64/bun-1.3.14-ftl.txt) — `runRound` bytecode `112`, `mulwide` bytecode `282` (arm64 asm, not inlined)
-- [bun-1.4.5-ftl.txt](./disasm/darwin-arm64/bun-1.4.5-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (IR only, non-inlined `DirectCall`†)
-- [bun-1.5.0-ftl.txt](./disasm/darwin-arm64/bun-1.5.0-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (IR only, non-inlined `DirectCall`†)
+- [bun-1.4.5-ftl.txt](./disasm/darwin-arm64/bun-1.4.5-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (DFG/B3/Air IR only, inlined, `useConcurrentJIT=false`)
+- [bun-1.5.0-ftl.txt](./disasm/darwin-arm64/bun-1.5.0-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (DFG/B3/Air IR only, inlined, `useConcurrentJIT=false`)
 - [node-18.20.8-mulwide.txt](./disasm/darwin-arm64/node-18.20.8-mulwide.txt) — `472` bytes
 - [node-18.20.8-runround.txt](./disasm/darwin-arm64/node-18.20.8-runround.txt) — `908` bytes
 - [node-24.22.3-mulwide.txt](./disasm/darwin-arm64/node-24.22.3-mulwide.txt) — `396` bytes
@@ -64,4 +64,3 @@ Or regenerate everything from the repo root with `../run.sh`.
 
 > Note: `runRound` is smaller here than in the ESM variants (`932` B vs `1060` B on Node `24.24.0`) because `mulwide` is a local `const` binding instead of an ESM import, so TurboFan omits the prologue TDZ (`the_hole_value`) check and `wrong call target` deopt guard.
 
-<sub>†Captured before `run.sh` disabled concurrent JIT for Bun disassembly (`3.95–4.07 ns` vs `1.84 ns` timed).</sub>

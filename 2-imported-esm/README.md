@@ -61,8 +61,8 @@ Or regenerate everything from the repo root with `../run.sh`.
 
 ### `darwin-arm64`
 - [bun-1.3.14-ftl.txt](./disasm/darwin-arm64/bun-1.3.14-ftl.txt) — `mulwide` bytecode `282`, `runRound` bytecode `112` (arm64 asm, not inlined)
-- [bun-1.4.5-ftl.txt](./disasm/darwin-arm64/bun-1.4.5-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (IR only, non-inlined `DirectCall`†)
-- [bun-1.5.0-ftl.txt](./disasm/darwin-arm64/bun-1.5.0-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (IR only, non-inlined `DirectCall`†)
+- [bun-1.4.5-ftl.txt](./disasm/darwin-arm64/bun-1.4.5-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (DFG/B3/Air IR only, inlined, `useConcurrentJIT=false`)
+- [bun-1.5.0-ftl.txt](./disasm/darwin-arm64/bun-1.5.0-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (DFG/B3/Air IR only, inlined, `useConcurrentJIT=false`)
 - [node-18.20.8-mulwide.txt](./disasm/darwin-arm64/node-18.20.8-mulwide.txt) — `632` bytes
 - [node-18.20.8-runround.txt](./disasm/darwin-arm64/node-18.20.8-runround.txt) — `968` bytes
 - [node-24.22.3-mulwide.txt](./disasm/darwin-arm64/node-24.22.3-mulwide.txt) — `556` bytes
@@ -72,4 +72,4 @@ Or regenerate everything from the repo root with `../run.sh`.
 - [node-26.15.1-mulwide.txt](./disasm/darwin-arm64/node-26.15.1-mulwide.txt) — `564` bytes
 - [node-26.15.1-runround.txt](./disasm/darwin-arm64/node-26.15.1-runround.txt) — `876` bytes
 
-<sub>*`jsvu`'s standalone V8 `16.2.97` build enables Turbolev by default (slower overall on this kernel, masking the import cliff; `--no-turbolev` reproduces the same ~1.8× cliff) and is compiled without `--print-opt-code`.<br>†Captured before `run.sh` disabled concurrent JIT for Bun disassembly (`4.19–4.42 ns` vs `1.84 ns` timed).</sub>
+<sub>*`jsvu`'s standalone V8 `16.2.97` build enables Turbolev by default (slower overall on this kernel, masking the import cliff; `--no-turbolev` reproduces the same ~1.8× cliff) and is compiled without `--print-opt-code`.</sub>
