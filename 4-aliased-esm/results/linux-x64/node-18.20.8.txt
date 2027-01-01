@@ -2,7 +2,7 @@
 # Date:    2026-12-31
 # OS:      Linux 7.4.0-6-cachyos
 # Arch:    x86_64
-# CPU:     Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz (locked 1000 MHz, pinned to core 2)
+# CPU:     Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz (locked 1 GHz, pinned to core 2)
 # Command: node benchmark.mjs
 
 ## Benchmarking mulwide (Aliased import, ESM)

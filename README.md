@@ -12,7 +12,7 @@ Every `benchmark.*` file is intentionally duplicated inside its variant director
 
 ## Summary — `linux-x64` (`best` ns/iter)
 
-Hardware: `Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz`, `Linux 7.4.0-6-cachyos`, clock locked to `1000 MHz` and pinned to core `2`.
+Hardware: `Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz`, `Linux 7.4.0-6-cachyos`, clock locked to `1 GHz` and pinned to core `2`.
 
 | Runtime | `0-hardcoded` | `1-file-scoped` | `2-imported-esm` | `3-imported-cjs` | `4-aliased-esm` |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -92,7 +92,7 @@ jsvu spidermonkey@161.0.1
 jsvu spidermonkey@162.0
 ```
 
-Optional environment overrides: `NODE_VERSIONS`, `BUN_VERSIONS`, `SM_VERSIONS`, `V8_VERSION`, and `CPU_NOTE` (for example, `CPU_NOTE="AC power, unpinned"`). On Linux, the `linux-x64` runs above were collected with the CPU clock locked to `1000 MHz` and pinned to core `2` (for example, via `taskset -c 2` and a frequency-locking wrapper or `cpupower frequency-set`, passing `CPU_NOTE="locked 1000 MHz, pinned to core 2"`). Disassembly runs are unpinned.
+Optional environment overrides: `NODE_VERSIONS`, `BUN_VERSIONS`, `SM_VERSIONS`, `V8_VERSION`, and `CPU_NOTE` (for example, `CPU_NOTE="AC power, unpinned"`). On Linux, the `linux-x64` runs above were collected with the CPU clock locked to `1 GHz` and pinned to core `2` (for example, via `taskset -c 2` and a frequency-locking wrapper or `cpupower frequency-set`, passing `CPU_NOTE="locked 1 GHz, pinned to core 2"`). Disassembly runs are unpinned.
 
 ## License
 

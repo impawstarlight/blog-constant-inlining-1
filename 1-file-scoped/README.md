@@ -13,7 +13,7 @@ v8 --module benchmark.mjs
 
 Or regenerate everything from the repo root with `../run.sh`.
 
-## Results — `linux-x64` (`1000 MHz`, core `2`, `Checksum: f04cd0ad`)
+## Results — `linux-x64` (Intel Core i5-8350U, locked `1 GHz`, pinned to core `2`, `Checksum: f04cd0ad`)
 
 | Runtime | Best | Median |
 | :--- | ---: | ---: |

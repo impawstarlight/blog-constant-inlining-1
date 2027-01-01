@@ -48,7 +48,7 @@ The files in each variant's `results/` come from one process per engine. Here, e
 | SpiderMonkey `162.0` (default) | `23.06` | `24.11` | `24.43` | — | `24.23` |
 | SpiderMonkey `162.0` (`--small-function-length=300`) | `15.42` | `15.42` (`1.00×`) | `15.42` (`1.00×`) | — | `15.41` (`1.00×`) |
 
-<sub>*Using the `min` (`5.03 ns`) or `0-hardcoded`/`4-aliased-esm` median (`5.03 ns`) gives `1.83×`, matching the locked `1000 MHz` result. Several pass-1 runs on `linux-x64` had slight unlocked frequency-scaling spikes (e.g. `node-26.15.1` `0-hardcoded` `7.13 ns`, `bun-1.3.14` `1-file-scoped` `27.67 ns`).</sub>
+<sub>*Using the `min` (`5.03 ns`) or `0-hardcoded`/`4-aliased-esm` median (`5.03 ns`) gives `1.83×`, matching the locked `1 GHz` result. Several pass-1 runs on `linux-x64` had slight unlocked frequency-scaling spikes (e.g. `node-26.15.1` `0-hardcoded` `7.13 ns`, `bun-1.3.14` `1-file-scoped` `27.67 ns`).</sub>
 
 Ratios use the same baselines as the [top-level README](../README.md): `1-file-scoped`, or `0-hardcoded` for SpiderMonkey.
 
